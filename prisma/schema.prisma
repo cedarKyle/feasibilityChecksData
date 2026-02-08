@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Project {
+  id        String   @id @default(uuid())
+  name      String
+  address   String   @default("")
+  acreage   Float?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  checks    Check[]
+}
+
+model Check {
+  id               String   @id @default(uuid())
+  task             String
+  description      String
+  influences       String   @default("")
+  notes            String   @default("")
+  status           String   @default("not_started")
+  responsibleParty String   @default("")
+  regionTags       String   @default("All")
+  sortOrder        Int      @default(0)
+  projectId        String
+  project          Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
